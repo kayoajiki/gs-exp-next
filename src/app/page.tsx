@@ -276,7 +276,7 @@ export default function Home() {
               <PostCard
                 key={post.id}
                 post={post}
-                onDelete={handleDelete}
+                onDelete={(post.userId ?? (post as { user_id?: string }).user_id) === user?.id ? handleDelete : undefined}
                 onLike={handleLike}           // Day3 追加
                 isAnimating={animatingId === post.id}  // Day3 追加
               />
